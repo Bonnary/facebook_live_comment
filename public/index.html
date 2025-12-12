@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Live Comment Scraper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📺 Facebook Live Comment Scraper</h1>
+            <p>Scrape and monitor live comments in real-time</p>
+        </header>
+
+        <div class="input-section">
+            <div class="url-input-group">
+                <input type="text" id="liveUrl"
+                    placeholder="Enter Facebook Live video URL (e.g., https://www.facebook.com/...)" autocomplete="off">
+                <button id="startBtn" class="btn btn-primary">Start Scraping</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>Stop</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-group">
+                <input type="text" id="filterInput" placeholder="Filter comments by text or author..."
+                    autocomplete="off">
+                <select id="sortSelect">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button id="selectAllBtn" class="btn btn-small">Select All</button>
+                <button id="deselectAllBtn" class="btn btn-small">Deselect All</button>
+                <button id="exportPdfBtn" class="btn btn-success">Export Selected to PDF</button>
+                <button id="printBtn" class="btn btn-info">Print Selected</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Total Comments:</span>
+                <span id="totalCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Filtered:</span>
+                <span id="filteredCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Selected:</span>
+                <span id="selectedCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Status:</span>
+                <span id="status" class="stat-value status-idle">Idle</span>
+            </div>
+        </div>
+
+        <div id="commentsContainer" class="comments-container">
+            <div class="empty-state">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <p>No comments yet. Enter a Facebook Live URL and start scraping!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
